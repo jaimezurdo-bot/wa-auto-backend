@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: wa-auto-backend
+    env: node
+    region: frankfurt
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: WA_API_KEY
+        sync: false
+      - key: WA_PHONE_NUMBER_ID
+        sync: false
+      - key: WA_WEBHOOK_VERIFY_TOKEN
+        value: wa_auto_verify_2026
+      - key: PORT
+        value: 3000
+      - key: NODE_ENV
+        value: production
